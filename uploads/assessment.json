@@ -1,0 +1,98 @@
+{
+  "GV.RM-01": {
+    "current": 2,
+    "target": 4,
+    "importance": 5,
+    "evidence": ["risk_charter_v1.pdf"],
+    "owner": "CISO",
+    "notes": "Basic risk objectives exist but are not fully formalized."
+  },
+  "GV.RM-02": {
+    "current": 1,
+    "target": 4,
+    "importance": 5,
+    "evidence": [],
+    "owner": "Risk Committee",
+    "notes": "Risk appetite is discussed but not officially documented."
+  },
+  "GV.SC-04": {
+    "current": 2,
+    "target": 4,
+    "importance": 4,
+    "evidence": ["supplier_inventory.xlsx"],
+    "owner": "Vendor Risk Team",
+    "notes": "Critical suppliers identified manually."
+  },
+  "ID.AM-01": {
+    "current": 3,
+    "target": 4,
+    "importance": 5,
+    "evidence": ["cmdb_export.csv"],
+    "owner": "Infrastructure Team",
+    "notes": "Hardware inventory exists but needs cleanup."
+  },
+  "ID.AM-02": {
+    "current": 2,
+    "target": 4,
+    "importance": 5,
+    "evidence": ["software_inventory.json"],
+    "owner": "IT Operations",
+    "notes": "Software tracking is partial."
+  },
+  "ID.RA-01": {
+    "current": 3,
+    "target": 4,
+    "importance": 5,
+    "evidence": ["tenable_report.pdf"],
+    "owner": "Vulnerability Management",
+    "notes": "Vulnerability scanning exists."
+  },
+  "PR.AA-05": {
+    "current": 2,
+    "target": 5,
+    "importance": 5,
+    "evidence": ["rbac_policy.docx"],
+    "owner": "IAM Team",
+    "notes": "Access reviews are not regular."
+  },
+  "PR.PS-04": {
+    "current": 2,
+    "target": 5,
+    "importance": 5,
+    "evidence": ["siem_onboarding_sheet.xlsx"],
+    "owner": "SOC",
+    "notes": "Logging exists but not fully centralized."
+  },
+  "DE.CM-01": {
+    "current": 2,
+    "target": 5,
+    "importance": 5,
+    "evidence": ["ids_dashboard.png"],
+    "owner": "SOC",
+    "notes": "Monitoring is limited."
+  },
+  "DE.AE-03": {
+    "current": 1,
+    "target": 4,
+    "importance": 5,
+    "evidence": [],
+    "owner": "SOC",
+    "notes": "Correlation across sources is weak."
+  },
+  "RS.MA-01": {
+    "current": 2,
+    "target": 4,
+    "importance": 5,
+    "evidence": ["incident_response_plan.pdf"],
+    "owner": "IR Team",
+    "notes": "Incident plan exists but has not been tested recently."
+  },
+  "RC.RP-03": {
+    "current": 1,
+    "target": 4,
+    "importance": 5,
+    "evidence": [],
+    "owner": "DR Team",
+    "notes": "Backup integrity validation is weak."
+  }
+}

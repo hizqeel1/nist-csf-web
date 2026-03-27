@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{% block title %}Results | NIST CSF 2.0 Automation{% endblock %}
+
+{% block content %}
+<section class="result-header">
+    <div>
+        <h2>Assessment Results</h2>
+        <p class="muted-text">Source: {{ source_name }}</p>
+    </div>
+    <div>
+        <a class="secondary-btn" href="{{ url_for('index') }}">Run Another Assessment</a>
+    </div>
+</section>
+
+<section class="stats-grid">
+    <div class="stat-card">
+        <h3>Average Current</h3>
+        <p>{{ report.overall_summary.avg_current }}</p>
+    </div>
+    <div class="stat-card">
+        <h3>Average Target</h3>
+        <p>{{ report.overall_summary.avg_target }}</p>
+    </div>
+    <div class="stat-card">
+        <h3>Average Gap</h3>
+        <p>{{ report.overall_summary.avg_gap }}</p>
+    </div>
+    <div class="stat-card">
+        <h3>High Priority Items</h3>
+        <p>{{ report.overall_summary.high_priority_items }}</p>
+    </div>
+</section>
+
+<section class="panel">
+    <h3>Tier Estimate</h3>
+    <p><strong>Tier:</strong> {{ report.tier_estimate.tier }} - {{ report.tier_estimate.label }}</p>
+    <p><strong>Reason:</strong> {{ report.tier_estimate.reason }}</p>
+</section>
+
+<section class="panel">
+    <h3>Function Summary</h3>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Function</th>
+                    <th>Average Current</th>
+                    <th>Average Target</th>
+                    <th>Average Gap</th>
+                    <th>Subcategories</th>
+                    <th>At Target</th>
+                    <th>Not Started</th>
+                    <th>High Priority</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for key, item in report.function_summary.items() %}
+                <tr>
+                    <td>{{ key }} - {{ item.function_name }}</td>
+                    <td>{{ item.avg_current }}</td>
+                    <td>{{ item.avg_target }}</td>
+                    <td>{{ item.avg_gap }}</td>
+                    <td>{{ item.subcategories }}</td>
+                    <td>{{ item.at_target }}</td>
+                    <td>{{ item.not_started }}</td>
+                    <td>{{ item.high_priority_items }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="panel">
+    <h3>Top Actions</h3>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Subcategory</th>
+                    <th>Function</th>
+                    <th>Category</th>
+                    <th>Current</th>
+                    <th>Target</th>
+                    <th>Gap</th>
+                    <th>Importance</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Owner</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in report.top_actions %}
+                <tr>
+                    <td>{{ item.subcategory_id }}</td>
+                    <td>{{ item.function_name }}</td>
+                    <td>{{ item.category_name }}</td>
+                    <td>{{ item.current }}</td>
+                    <td>{{ item.target }}</td>
+                    <td>{{ item.gap }}</td>
+                    <td>{{ item.importance }}</td>
+                    <td>{{ item.weighted_priority }}</td>
+                    <td>{{ item.status }}</td>
+                    <td>{{ item.owner }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="panel">
+    <h3>Recommendations</h3>
+    <div class="recommendation-list">
+        {% for item in report.top_actions[:10] %}
+        <div class="recommendation-card">
+            <h4>{{ item.subcategory_id }} — {{ item.category_name }}</h4>
+            <p><strong>Description:</strong> {{ item.title }}</p>
+            <p><strong>Recommendation:</strong> {{ item.recommendation }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
